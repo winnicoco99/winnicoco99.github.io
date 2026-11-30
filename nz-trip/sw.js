@@ -1,6 +1,6 @@
 /* 离线可用 + 行程更新立刻生效 */
-const VER = 'nz-trip-v18';
-const CORE = ['./', './index.html', './data.js?v=18', './manifest.json?v=18',
+const VER = 'nz-trip-v19';
+const CORE = ['./', './index.html', './data.js?v=19', './manifest.json?v=19',
   './icon-180.png', './icon-192.png', './icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];

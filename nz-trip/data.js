@@ -6,105 +6,105 @@
 
 const TRIP = {
   title: '新西兰南岛',
-  subtitle: '14 晚 · 8 个住宿点 · 约 1950 km',
+  subtitle: '14 晚 · 8 处已订 · 约 2000 km',
   dateRange: '2027.1.2 — 1.16',
   start: '2027-01-02T08:35:00+13:00',
-  end: '2027-01-16T22:30:00+13:00',
+  end: '2027-01-16T14:20:00+13:00',
   travelers: 2,
   mode: '自驾（右舵左侧行驶）',
-  hero: '避开圣诞和元旦的高价，一月中出发。麦肯奇高地的湖、瓦纳卡的慢、皇后镇的热闹、凯库拉的鲸，一路走完再回基督城。',
+  hero: '避开圣诞和元旦的高价，一月中出发。麦肯奇高地的湖、瓦纳卡的慢、皇后镇的热闹、南部的峡湾与海岸，一路走完再回基督城。',
   heroSub: '一天最多开三小时，只有最后一天例外。地图上的折线是建议路线，随时可改。'
 };
 
 /* ── 住宿节点（均未预订）────────────────────────────── */
 const STAYS = [
   {
-    city: '基督城 Christchurch', nights: '1/2 — 1/3', n: 1,
-    area: '市中心 / 大教堂广场一带',
-    why: '落地第一晚只做一件事：把时差倒过来。选能步行到 Riverside Market 的位置，车停进酒店就不用动了。',
-    type: '酒店（含停车位）',
-    price: '约 NZ$180–260 / 晚',
-    booked: false,
-    lat: -43.5306, lng: 172.6358,
-    search: 'Christchurch CBD hotel parking',
-    tip: '一月不是旺季峰值，房价比圣诞那周低三四成，可以挑位置好的。'
+    city: '基督城 · Burnside', nights: '1/2 — 1/3', n: 1,
+    area: '150 Kendal Avenue, Burnside',
+    why: '落地第一晚只做一件事：把时差倒过来。住在机场附近的 Burnside，取车后十分钟就到，不用进城折腾。',
+    type: '民宿 / 短租',
+    price: '已订',
+    booked: true,
+    lat: -43.493, lng: 172.568,
+    search: '150 Kendal Avenue Burnside Christchurch',
+    tip: '离机场近、晚上安静。第二早出发南下顺路，不用穿市中心。'
   },
   {
-    city: '库克山 Mt Cook', nights: '1/3 — 1/4', n: 1,
-    area: 'Mt Cook Village / Glentanner',
+    city: '库克山 · Hermitage', nights: '1/3 — 1/4', n: 1,
+    area: '89 Terrace Road, Mt Cook Village',
     why: '住村里是为了省掉来回 210 公里的折返，早上推门就是雪山。这里也是暗夜保护区，晚上看星星不比蒂卡波差，人还少。',
-    type: '山景酒店 / 度假营地',
-    price: '约 NZ$380–520 / 晚',
-    booked: false,
+    type: 'The Hermitage',
+    price: '已订',
+    booked: true,
     lat: -43.7344, lng: 170.0958,
-    search: 'Mount Cook Village accommodation',
-    tip: '村里只有 Hermitage、Mt Cook Lodge 和 Glentanner 营地。一月比圣诞好订，但仍建议提前两周。'
+    search: 'The Hermitage Mt Cook',
+    tip: 'Hermitage 落地窗正对库克山，是村里位置最好的酒店。'
   },
   {
-    city: '瓦纳卡 Wanaka', nights: '1/4 — 1/7', n: 3,
-    area: '镇中心 / 湖滨步行圈',
-    why: '三晚不挪窝。瓦纳卡周边能徒步、能打枪、能跳伞，价格比皇后镇低一截，玩同样的项目省下来的钱够吃两顿好的。',
-    type: '公寓（带厨房）',
-    price: '约 NZ$240–380 / 晚',
-    booked: false,
-    lat: -44.6942, lng: 169.1367,
-    search: 'Wanaka holiday home',
-    tip: '一月超市餐馆全开，不用像圣诞那样囤粮。带厨房仍划算，早餐自己做省一半。'
+    city: '瓦纳卡 · Hāwea Flat', nights: '1/4 — 1/7', n: 3,
+    area: '7 Maude View Road, Hāwea Flat',
+    why: '三晚不挪窝。住在瓦纳卡北边的 Hāwea Flat，开车 15–20 分钟进镇，安静、便宜、有厨房。',
+    type: '民宿 / 短租',
+    price: '已订',
+    booked: true,
+    lat: -44.645, lng: 169.245,
+    search: '7 Maude View Road Hāwea Flat',
+    tip: '离 Hāwea 湖也近。进瓦纳卡镇 15–20 分钟，白天活动都开车，问题不大。'
   },
   {
-    city: '皇后镇 Queenstown', nights: '1/7 — 1/10', n: 3,
-    area: '市中心步行圈（Shotover St / Beach St）',
-    why: '三晚，够走一趟格林诺奇、一趟箭镇，再留一天给项目或者发呆。一月房价比跨年那周低一半。',
-    type: '公寓 / 精品酒店',
-    price: '约 NZ$300–480 / 晚',
-    booked: false,
-    lat: -45.0312, lng: 168.6626,
-    search: 'Queenstown central apartment',
-    tip: '镇中心停车贵（NZ$4/小时），订带车位的。'
+    city: '皇后镇 · Jacks Point', nights: '1/7 — 1/10', n: 3,
+    area: '14A Ward Street, Jacks Point',
+    why: '三晚，够走一趟格林诺奇、一趟箭镇，再留一天给项目或者发呆。住 Jacks Point，去机场和南下都顺，还免了镇中心停车。',
+    type: '民宿 / 短租',
+    price: '已订',
+    booked: true,
+    lat: -45.024, lng: 168.735,
+    search: '14A Ward Street Jacks Point Queenstown',
+    tip: '离镇中心约 20 分钟车程，但停车免费，去箭镇、南下都顺路。'
   },
   {
     city: '蒂阿瑙 Te Anau', nights: '1/10 — 1/12', n: 2,
-    area: '湖滨 / 镇中心',
+    area: '66 Mokonui Street',
     why: '两晚是为峡湾留的。第一天到了休整，第二天一整天进峡湾，不用摸黑赶路。',
-    type: '汽车旅馆 / 公寓',
-    price: '约 NZ$200–290 / 晚',
-    booked: false,
-    lat: -45.4144, lng: 167.7181,
-    search: 'Te Anau accommodation',
-    tip: '蒂阿瑙是去峡湾的唯一落脚点，镇子很小，步行十分钟能横穿。'
+    type: '民宿 / 短租',
+    price: '已订',
+    booked: true,
+    lat: -45.414, lng: 167.718,
+    search: '66 Mokonui Street Te Anau',
+    tip: '镇中心，步行十分钟能横穿。进峡湾前加满油，峡湾里没有加油站。'
   },
   {
-    city: '但尼丁 Dunedin', nights: '1/12 — 1/14', n: 2,
-    area: '八角广场 / 乔治街一带',
-    why: '两晚，一天给半岛和信天翁，一天在城里看建筑。南岛最有城市感的地方。',
-    type: '酒店 / 公寓',
-    price: '约 NZ$180–280 / 晚',
-    booked: false,
-    lat: -45.8788, lng: 170.5028,
-    search: 'Dunedin Octagon hotel',
-    tip: '半岛看企鹅要提前订票，一月仍是旺季。'
+    city: '但尼丁 · Portobello', nights: '1/12 — 1/14', n: 2,
+    area: '1 Weir Road, Lower Portobello, Otago Peninsula',
+    why: '两晚，一天给半岛和信天翁，一天在城里看建筑。住在半岛上，看信天翁、海狮就在门口。',
+    type: '民宿 / 短租',
+    price: '已订',
+    booked: true,
+    lat: -45.837, lng: 170.652,
+    search: '1 Weir Road Portobello Dunedin',
+    tip: '半岛风大、路窄弯多，进市区 25 分钟。信天翁中心开车 20 分钟。'
   },
   {
     city: '奥马鲁 Oamaru', nights: '1/14 — 1/15', n: 1,
-    area: '历史街区 / 海港附近',
-    why: '一晚只为企鹅。蓝企鹅归巢是日落之后，看完就睡，第二天北上。',
-    type: '旅馆 / B&B',
-    price: '约 NZ$170–250 / 晚',
-    booked: false,
+    area: '16 Tay Street',
+    why: '一晚只为企鹅。蓝企鹅归巢是日落之后，看完就睡，第二天北上回基督城。',
+    type: '民宿 / 短租',
+    price: '已订',
+    booked: true,
     lat: -45.0972, lng: 170.9708,
-    search: 'Oamaru accommodation',
-    tip: '企鹅归巢门票单独买，提前在网上订好场次。'
+    search: '16 Tay Street Oamaru',
+    tip: '镇中心，离历史街区和企鹅归巢都近。'
   },
   {
-    city: '凯库拉 Kaikoura', nights: '1/15 — 1/16', n: 1,
-    area: '镇中心 / 海边',
-    why: '最后一晚，只为第二天早上的观鲸。住镇上，走到集合点十分钟。',
-    type: '汽车旅馆 / B&B',
-    price: '约 NZ$220–320 / 晚',
-    booked: false,
-    lat: -42.4008, lng: 173.6810,
-    search: 'Kaikoura accommodation',
-    tip: '观鲸 7:15 集合，住处越近越好。镇上餐馆不多，龙虾那家要订。'
+    city: '基督城 · Linwood', nights: '1/15 — 1/16', n: 1,
+    area: '63 Dacre Street, Linwood',
+    why: '最后一晚回基督城，不赶夜路。住东边 Linwood，去机场 20 分钟，方便第二天还车。',
+    type: '民宿 / 短租',
+    price: '已订',
+    booked: true,
+    lat: -43.552, lng: 172.679,
+    search: '63 Dacre Street Linwood Christchurch',
+    tip: '下午去 Riverside Market 买伴手礼，比机场便宜。'
   }
 ];
 
@@ -117,14 +117,14 @@ const BOOKINGS = [
       { name: '上海虹桥 SHA → 广州 CAN', meta: '1/1 周五 11:50–14:20 · CZ3524 · 空客 350',
         note: '虹桥 T2 出发，行李直挂到基督城。中转 1 小时 55 分。', status: '待订',
         link: 'https://www.csair.com' },
-      { name: '广州 CAN → 基督城 CHC', meta: '1/1 16:15 → 1/2 08:35 · CZ8373 · 波音 787',
+      { name: '广州 CAN → 基督城 CHC', meta: '1/1 16:15 → 1/2 08:35 · CZ3051 · 波音 787',
         note: '次日早上到，落地就能开始。总时长 15 小时 45 分。', status: '待订',
         link: 'https://www.csair.com' },
-      { name: '基督城 CHC → 广州 CAN', meta: '1/16 周六 22:30 → 1/17 05:10 · CZ618 · 787-9',
-        note: '最后一晚在飞机上，1/16 白天还能在凯库拉观鲸。', status: '待订',
+      { name: '基督城 CHC → 香港 HKG', meta: '1/16 周六 14:20 · 南航',
+        note: '当天上午还车，11:20 前到机场。香港转机（跨天）。', status: '待订',
         link: 'https://www.csair.com' },
-      { name: '广州 CAN → 上海虹桥 SHA', meta: '1/17 07:00–09:15 · CZ3533',
-        note: '中转 1 小时 50 分，行李直挂。', status: '待订',
+      { name: '香港 HKG → 上海虹桥 SHA', meta: '1/17 约 12:20 抵达',
+        note: '香港转机，行李直挂。', status: '待订',
         link: 'https://www.csair.com' }
     ]
   },
@@ -141,9 +141,6 @@ const BOOKINGS = [
     group: '必订体验',
     urgent: '高',
     items: [
-      { name: '凯库拉观鲸（2 人）', meta: '1/16 早 7:15 场 · Whale Watch · 约 3.5 小时',
-        note: '全程最关键的一票。抹香鲸全年可见，但海况不好会取消。订最早班，下午才来得及回机场。', status: '未订',
-        link: 'https://www.whalewatch.co.nz' },
       { name: '米尔福德峡湾游船（2 人）', meta: '1/11 上午场 · Nature Cruise 约 2 小时',
         note: '从蒂阿瑙开车 2 小时到码头，订 10:30 前后的班次。', status: '未订',
         link: 'https://www.realnz.com' },
@@ -189,13 +186,12 @@ const CHECKLIST = [
   { group: '12 月要订掉', when: '越早越好，一月是本地暑假高峰', items: [
     '租车：基督城机场取还，15 天 SUV，全险把自付额降到 0',
     '库克山 1/3 一晚（Hermitage / Mt Cook Lodge / Glentanner）',
-    '凯库拉 1/15 一晚，离观鲸集合点步行十分钟内',
+    '基督城 1/15 一晚（Linwood），方便最后一天还车',
     '瓦纳卡 1/4–6 三晚，带厨房，确认有停车位',
     '皇后镇 1/7–9 三晚',
     '蒂阿瑙 1/10–11 两晚',
     '但尼丁 1/12–13 两晚',
     '奥马鲁 1/14 一晚',
-    '凯库拉观鲸 1/16 最早班 7:15，旺季提前 2–3 周',
     '米尔福德峡湾游船 1/11（RealNZ 或 Southern Discoveries）',
     '奥马鲁企鹅归巢 1/14 晚，VIP 看台要早订',
     '但尼丁奥塔哥半岛半日，含企鹅或信天翁',
@@ -219,7 +215,7 @@ const CHECKLIST = [
     'NZTA 驾照翻译件，彩色打印，每人一份',
     '旅行保险单 + 24 小时救援电话',
     '租车预订单 + 取车凭证',
-    '机票行程单，含广州中转',
+    '机票行程单（去程广州中转、返程香港中转）',
     '信用卡 2 张，Visa 或 Master，带芯片',
     '紧急联系人卡：使馆、家人、保险'
   ]},
@@ -257,7 +253,7 @@ const CHECKLIST = [
     '肠胃药、止泻药',
     '止痛退烧药',
     '抗过敏药，氯雷他定',
-    '晕船药，观鲸和峡湾提前 30–60 分钟吃',
+    '晕船药，峡湾游船和过湖船提前 30–60 分钟吃',
     '创可贴、碘伏、纱布',
     '个人处方药，带医生英文说明和原包装',
     '隐形眼镜护理液，带足量',
@@ -302,21 +298,22 @@ const NOTE_SECTIONS = [
       '库克山住一晚而不是当天往返，省掉 210 公里折返。',
       '瓦纳卡和皇后镇各三晚，中途不搬家，圣诞那种赶路感没有了。',
       '蒂阿瑙两晚是峡湾的物理要求：那边往返 4 小时车程加 2 小时船，一天只够干这一件事。',
-      '最后从奥马鲁一路北上到凯库拉，1/16 早上观鲸，晚上飞。'
+      '最后从奥马鲁一路北上回基督城，1/15 住下，1/16 上午还车，14:20 起飞回上海。'
     ]
   },
   {
-    title: '唯一的长途',
+    title: '路程怎么分配',
     items: [
-      '1/15 奥马鲁 → 凯库拉 430 公里、5.5 小时，是全程最长的一天。',
-      '凯库拉在基督城北边，从南边过来必须先经过基督城再往北折，绕不开。',
-      '建议 8:00 出发，11:00 到基督城吃午饭，12:30 继续，15:00 到凯库拉。',
-      '1/16 观鲸 7:15 集合，11:00 下船，12:30 出发回基督城，13:30 到，18:00 还车。'
+      '取消凯库拉后，全程最长的一段是 1/3 基督城 → 库克山 335 公里、约 4 小时 15 分，其次 1/12 蒂阿瑙 → 但尼丁 290 公里。',
+      '每天驾驶都控制在 4 小时左右，到得早、有午休，不用赶夜路。',
+      '1/15 睡到自然醒从奥马鲁出发，中午到基督城入住，下午买伴手礼。',
+      '1/16 上午退房还车，11:20 前到机场，14:20 起飞经香港回上海。'
     ]
   },
   {
     title: '被砍掉的',
     items: [
+      '凯库拉观鲸。往返要多开 360 公里、多一晚住宿，观鲸又看天气，这次先砍掉。',
       '西海岸冰川（Franz Josef / Fox）。要绕 400 公里，14 晚塞进去就得砍掉南部两个镇。',
       '特威泽尔（Twizel）。住宿一般，不如往前开到库克山。',
       '基督城深度游。落地一晚 + 最后一天路过，够用。',
@@ -328,11 +325,11 @@ const NOTE_SECTIONS = [
 /* ── 预算分类（单位 NZD，2 人合计）────────────────── */
 const BUDGET_CATS = [
   { k:'flight', name:'机票',   icon:`<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>`, plan: 3318, note:'上海往返基督城，2 人 ¥14,268（¥7,134/人）' },
-  { k:'stay',   name:'住宿',   icon:`<path d="M3 20V9l9-6 9 6v11"/><path d="M9 20v-6h6v6"/>`, plan: 3790, note:'14 晚，一月非峰值，8 个落脚点' },
+  { k:'stay',   name:'住宿',   icon:`<path d="M3 20V9l9-6 9 6v11"/><path d="M9 20v-6h6v6"/>`, plan: 3790, note:'14 晚，8 处已订' },
   { k:'car',    name:'租车',   icon:`<path d="M5 17h14"/><path d="M6.5 17v2"/><path d="M17.5 17v2"/><path d="M4 17v-4l2-5h12l2 5v4z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/>`, plan: 1950, note:'15 天 SUV + 全险，同机场取还' },
-  { k:'exp',    name:'体验',   icon:`<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 2"/>`, plan: 1090, note:'观鲸 + 峡湾 + 企鹅 + 半岛 + 缆车' },
-  { k:'fuel',   name:'油费',   icon:`<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M4 10h10"/><path d="M14 8h2l3 3v7a2 2 0 0 0 2 2"/>`, plan: 273, note:'约 1950 km，91 号汽油' },
-  { k:'food',   name:'吃饭',   icon:`<path d="M6 3v8a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 3c-1.5 1.5-2 3.5-2 6 0 2 .5 3 2 3s2-1 2-3c0-2.5-.5-4.5-2-6z"/><path d="M17 12v9"/>`, plan: 1650, note:'15 天，含凯库拉一顿龙虾' },
+  { k:'exp',    name:'体验',   icon:`<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 2"/>`, plan: 740, note:'峡湾 + 企鹅 + 半岛 + 缆车 + 萤火虫洞' },
+  { k:'fuel',   name:'油费',   icon:`<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M4 10h10"/><path d="M14 8h2l3 3v7a2 2 0 0 0 2 2"/>`, plan: 273, note:'约 2000 km，91 号汽油' },
+  { k:'food',   name:'吃饭',   icon:`<path d="M6 3v8a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 3c-1.5 1.5-2 3.5-2 6 0 2 .5 3 2 3s2-1 2-3c0-2.5-.5-4.5-2-6z"/><path d="M17 12v9"/>`, plan: 1650, note:'15 天，含一顿海鲜大餐' },
   { k:'other',  name:'其他',   icon:`<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>`, plan: 500, note:'门票 / 停车 / 伴手礼' }
 ];
 const DEFAULT_RATE = 4.3;   // 1 NZD ≈ ? CNY，可在页面里改
@@ -348,10 +345,10 @@ const DAYS = [
   {
     id: 1, label: 'D1 · 1/2', date: '1月2日 周六', title: '落地 · 基督城',
     color: '#5b8def', region: 'Canterbury',
-    drive: '机场 → CBD 约 12 km / 25 分钟',
-    stay: '基督城 CBD',
+    drive: '机场 → Burnside 约 8 km / 12 分钟',
+    stay: '基督城 · Burnside',
     summary: '飞了 16 小时，今天不做任何需要体力的事。取车、进城、吃饭、睡觉。',
-    route: '广州 → 基督城 08:35 → 取车 → CBD 放行李 → Riverside Market → 植物园 → 早睡',
+    route: '广州 → 基督城 08:35 → 取车 → Burnside 放行李 → Riverside Market → 植物园 → 早睡',
     weather: '夏季 14–25℃，傍晚有风',
     locations: [
       { name: '基督城机场 取车', lat: -43.4852, lng: 172.5355, type: 'transport', time: '09:30',
@@ -369,10 +366,10 @@ const DAYS = [
       { name: '纸板大教堂', lat: -43.5315, lng: 172.6370, type: 'spot', time: '16:00',
         desc: '2011 年地震后建的过渡教堂，硬纸板管做梁，能用 50 年。免费进，五分钟看完。',
         detail: '就在 Cathedral Square，从植物园走回来顺路。\n旁边是追忆桥（Bridge of Remembrance）。' },
-      { name: '晚餐 + 早睡', lat: -43.5320, lng: 172.6360, type: 'food', time: '18:30',
+      { name: '晚餐 + 早睡', lat: -43.493, lng: 172.568, type: 'food', time: '18:30',
         desc: '别硬撑到半夜。今天睡够，明天才有力气开 335 公里。',
         budget: 'NZ$30–50 / 人',
-        detail: 'CBD 推荐：Twenty Seven Steps（新西兰菜）、King of Snake（亚洲融合）。' }
+        detail: 'CBD 推荐：Twenty Seven Steps（新西兰菜）、King of Snake（亚洲融合）。\n吃完开车回 Burnside 住处，约 10 分钟。' }
     ]
   },
 
@@ -734,63 +731,52 @@ const DAYS = [
 
   /* ─────────── D14 ─────────── */
   {
-    id: 14, label: 'D14 · 1/15', date: '1月15日 周五', title: '北上 · 奥马鲁 → 凯库拉',
-    color: '#ff9500', region: 'Canterbury',
-    drive: '奥马鲁 → 基督城 250 km / 3 h；→ 凯库拉 180 km / 2.5 h（全程 430 km / 5.5 h）',
-    stay: '凯库拉',
-    summary: '全程最长的一天。中午在基督城吃个饭，下午继续北上，傍晚到凯库拉看海豹。',
-    route: '奥马鲁 → 1 号公路 → Timaru → 基督城 → 1 号公路北上 → 凯库拉',
+    id: 14, label: 'D14 · 1/15', date: '1月15日 周五', title: '北上 · 奥马鲁 → 基督城',
+    color: '#5b8def', region: 'Canterbury',
+    drive: '奥马鲁 → 基督城 250 km / 3 h',
+    stay: '基督城 · Linwood',
+    summary: '最后一段北上，睡到自然醒慢慢开，中午到基督城入住，下午买伴手礼。',
+    route: '奥马鲁 → 1 号公路 → Timaru → Ashburton → 基督城 → Riverside Market',
     weather: '14–24℃',
     locations: [
-      { name: '奥马鲁出发', lat: -45.0972, lng: 170.9708, type: 'transport', time: '08:00',
-        desc: '早点走，今天 430 公里。出城前加满油。',
-        detail: '沿 1 号公路北上，全程平坦。' },
-      { name: 'Timaru 休息', lat: -44.3980, lng: 171.2510, type: 'food', time: '09:30',
-        desc: '南坎特伯雷的海边小城，主街有咖啡馆。停 20 分钟。',
+      { name: '奥马鲁出发', lat: -45.0972, lng: 170.9708, type: 'transport', time: '09:00',
+        desc: '睡到自然醒，今天只开 250 公里，不用赶。',
+        detail: '出城前加满油，沿 1 号公路北上，全程平坦。' },
+      { name: 'Timaru 休息', lat: -44.3980, lng: 171.2510, type: 'food', time: '10:30',
+        desc: '东海岸中间点，海边小城。喝杯咖啡再走。',
         budget: 'NZ$10–20 / 人',
         detail: 'Caroline Bay 海边公园不错，天气好可以走走。' },
-      { name: '基督城午饭', lat: -43.5339, lng: 172.6340, type: 'food', time: '11:30',
-        desc: '进城里吃一顿，顺便休息。Riverside Market 最方便。',
-        budget: 'NZ$25–40 / 人',
-        detail: '停车在 Lichfield Street 停车场，走路 5 分钟。\n吃完 12:30 出发，北上还有 180 公里。' },
-      { name: '凯库拉入住', lat: -42.4008, lng: 173.6810, type: 'hotel', time: '15:30',
-        desc: '海边小镇，一条主街。住镇上，明天走到观鲸集合点十分钟。',
-        detail: '镇上有 Four Square 和几家餐馆。\n龙虾那家 The Pier Hotel 要订位。' },
-      { name: '海边看海豹', lat: -42.4200, lng: 173.7000, type: 'spot', time: '17:00',
-        desc: 'Kaikoura Peninsula 步道走 40 分钟，礁石上常躺着海豹，不用专门找。',
-        detail: '保持 20 米距离。步道平缓，夕阳时最好看。' }
+      { name: '基督城入住', lat: -43.5520, lng: 172.6790, type: 'hotel', time: '13:30',
+        desc: '63 Dacre Street, Linwood。放行李，不用再赶路。',
+        detail: '住处在城东，去机场 20 分钟。下午把车停好，去市中心开车或打车都行。' },
+      { name: 'Riverside Market 买伴手礼', lat: -43.5339, lng: 172.6340, type: 'spot', time: '15:00',
+        desc: '麦卢卡蜂蜜、巧克力、咖啡豆，比机场便宜一半。留好小票，单笔满 NZ$50 可退税。',
+        detail: '室内市场，还能顺便吃个下午茶。\n停车在 Lichfield Street 停车场，走路 5 分钟。' },
+      { name: '晚餐 + 早休息', lat: -43.5339, lng: 172.6340, type: 'food', time: '18:00',
+        desc: '在市区吃一顿，回住处收拾行李。明天上午还车。',
+        budget: 'NZ$30–50 / 人',
+        detail: '推荐：Twenty Seven Steps（新西兰菜）、King of Snake（亚洲融合）。' }
     ]
   },
 
   /* ─────────── D15 ─────────── */
   {
-    id: 15, label: 'D15 · 1/16', date: '1月16日 周六', title: '观鲸 · 回基督城 · 起飞',
-    color: '#1d1d1f', region: 'Kaikoura',
-    drive: '凯库拉 → 基督城 180 km / 2.5 h',
-    stay: '夜航（22:30 起飞）',
-    summary: '早上 7:15 出海看抹香鲸，中午吃龙虾，下午开回基督城还车，晚上飞。',
-    route: '凯库拉观鲸 → 午餐 → 1 号公路南下 → 基督城加油还车 → 机场 → 22:30 起飞',
-    weather: '14–22℃，海上风大',
+    id: 15, label: 'D15 · 1/16', date: '1月16日 周六', title: '回程 · 基督城起飞',
+    color: '#1d1d1f', region: 'Canterbury',
+    drive: 'Linwood → 机场 15 km / 25 min',
+    stay: '飞机上（14:20 起飞）',
+    summary: '上午退房、加油、还车，11:20 前到航站楼。14:20 起飞，香港转机，1/17 中午到上海。',
+    route: 'Linwood 退房 → 加油 → 机场还车 → 值机 → 14:20 起飞 → 香港转机 → 1/17 12:20 到上海',
+    weather: '14–24℃',
     locations: [
-      { name: '观鲸集合', lat: -42.4080, lng: 173.6800, type: 'transport', time: '07:15',
-        desc: 'Whale Watch 在镇上的集合点，先看安全视频，再上大巴去码头。全程 3.5 小时。',
-        budget: 'NZ$175 / 人',
-        detail: '抹香鲸全年可见，成功率九成以上。\n海况不好会取消，可以改期或全额退。\n晕船的人提前半小时吃药。' },
-      { name: '出海看鲸', lat: -42.4300, lng: 173.7300, type: 'spot', time: '08:00',
-        desc: '船开到深海，船长用声呐找鲸。看到后停船，鲸鱼换气几次再下潜，尾巴最后露出水面。',
-        detail: '船上风大，穿冲锋衣。\n通常还能看到暗色斑纹海豚，成百上千只围着船。' },
-      { name: '龙虾午餐', lat: -42.4020, lng: 173.6810, type: 'food', time: '11:30',
-        desc: '凯库拉的龙虾是招牌。The Pier Hotel 或路边海鲜摊都行。',
-        budget: 'NZ$50–80 / 人',
-        detail: 'The Pier Hotel 的龙虾按只卖，蒜香黄油烤。\n路边 Kaikoura Seafood BBQ 便宜，龙虾尾 + 饭。' },
-      { name: '回基督城', lat: -43.4852, lng: 172.5355, type: 'transport', time: '12:30',
-        desc: '沿 1 号公路南下，2.5 小时。中途可以在 Cheviot 停一下。',
-        detail: '15:00 左右到基督城，先去加油。' },
-      { name: '加油还车', lat: -43.5150, lng: 172.5700, type: 'transport', time: '16:00',
+      { name: 'Linwood 退房', lat: -43.5520, lng: 172.6790, type: 'transport', time: '09:30',
+        desc: '睡到自然醒，退房前清点证件和充电器。',
+        detail: '63 Dacre Street, Linwood。离开前检查房间：充电器、洗漱包、护照。' },
+      { name: '加油还车', lat: -43.5150, lng: 172.5700, type: 'transport', time: '10:30',
         desc: '还车前必须加满。机场附近 Russley Road 上有 Z 和 BP。',
         detail: '留好加油小票。车内垃圾清掉，拍一张里程表。' },
-      { name: '机场值机', lat: -43.4894, lng: 172.5322, type: 'transport', time: '20:30',
-        desc: '国际航站楼，南航柜台。22:30 起飞，1/17 09:15 到上海虹桥。',
+      { name: '机场值机', lat: -43.4894, lng: 172.5322, type: 'transport', time: '11:20',
+        desc: '国际航站楼，南航柜台。14:20 起飞，香港转机，1/17 12:20 到上海。国际航班提前 3 小时到。',
         detail: '退税柜台在安检前，单笔满 NZ$50 可退。\n免税店在安检后。' }
     ]
   }
