@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新西兰南岛路书</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="南岛路书">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--text:#1d1d1f;--sec:#6e6e73;--line:#e6e2d8;--accent:#c2410c;
+  --stay:#1f2937;--spot:#dc2626;--food:#d97706;--transport:#6b7280;--tabh:58px;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:15px/1.5 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
+button{font:inherit;color:inherit}
+.view{position:fixed;inset:0 0 calc(var(--tabh) + var(--safe-b)) 0;overflow:auto;-webkit-overflow-scrolling:touch}
+.hidden{display:none!important}
+
+/* 底部 Tab */
+#tabs{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tabh) + var(--safe-b));padding-bottom:var(--safe-b);
+  display:flex;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:1000}
+#tabs button{flex:1;border:0;background:none;font-size:12px;color:var(--sec);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#tabs button .ic{font-size:20px;line-height:1}
+#tabs button.on{color:var(--accent);font-weight:700}
+
+/* ===== Tab 1 行程 ===== */
+#list{padding:calc(var(--safe-t) + 22px) 16px 28px}
+.hero h1{font-size:28px;margin:0;letter-spacing:.5px}
+.hero .sub{color:var(--sec);font-size:13px;margin-top:4px}
+.sec-title{font-size:13px;color:var(--sec);font-weight:700;letter-spacing:1px;margin:26px 2px 10px}
+.box{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.flight{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0ede6;font-size:13px}
+.flight:last-child{border:0}
+.flight .tag{flex-shrink:0;font-size:11px;font-weight:700;color:#fff;background:var(--stay);border-radius:5px;padding:1px 6px;height:19px;margin-top:1px}
+.flight b{display:block;font-size:14px}
+.note{font-size:12px;color:var(--sec);margin-top:8px}
+.stays .st{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0ede6;cursor:pointer}
+.stays .st:last-child{border:0}
+.st .no{width:26px;height:26px;border-radius:8px;background:var(--stay);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.st .nm{font-weight:600;font-size:14px}
+.st .mt{font-size:12px;color:var(--sec)}
+.st .go{margin-left:auto;color:var(--sec);font-size:18px}
+
+.day{background:var(--card);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.day .dh{padding:14px 14px 10px;border-left:5px solid var(--c)}
+.day .dl{font-size:12px;font-weight:700;color:var(--c)}
+.day .dt{font-size:18px;font-weight:700;margin-top:1px}
+.day .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;background:#f3f1ec;border-radius:7px;padding:2px 8px;color:#3a3a3c}
+.chip.stay{background:#1f2937;color:#fff}
+.day .sum{font-size:14px;color:#3a3a3c;margin-top:8px}
+.day .route{font-size:12px;color:var(--sec);margin-top:6px}
+.stops{list-style:none;margin:0;padding:4px 0 6px}
+.stop{display:flex;gap:10px;padding:9px 14px;cursor:pointer;position:relative}
+.stop + .stop:before{content:"";position:absolute;left:28px;top:-9px;height:18px;border-left:2px dotted #d8d3c7}
+.stop .dot{width:30px;height:30px;border-radius:50%;flex-shrink:0;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stop .bd{flex:1;min-width:0}
+.stop .nm{font-weight:600;font-size:15px}
+.stop .tm{font-size:12px;color:var(--sec);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums}
+.stop .ds{font-size:13px;color:#3a3a3c;margin-top:2px}
+.stop .more{display:none;font-size:13px;color:var(--sec);margin-top:6px;white-space:pre-line}
+.stop.open .more{display:block}
+.stop .acts{display:none;gap:8px;margin-top:8px}
+.stop.open .acts{display:flex}
+.btn{border:0;border-radius:9px;padding:6px 11px;font-size:13px;font-weight:600;background:#f3f1ec;cursor:pointer}
+.btn.pri{background:var(--accent);color:#fff}
+.day .dmap{display:block;margin:0 14px 14px;width:calc(100% - 28px);text-align:center}
+
+/* ===== Tab 2 地图 ===== */
+#mapview{bottom:calc(var(--tabh) + var(--safe-b))}
+#map{position:absolute;inset:0;background:#dfe7ea}
+#chips{position:absolute;left:0;right:0;top:calc(var(--safe-t) + 10px);z-index:500;display:flex;gap:6px;overflow-x:auto;padding:0 12px 4px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex-shrink:0;border:0;border-radius:18px;padding:6px 12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.15);cursor:pointer;white-space:nowrap}
+#chips button.on{background:var(--c,#1f2937);color:#fff}
+#daybar{position:absolute;left:12px;right:12px;top:calc(var(--safe-t) + 52px);z-index:500;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#daybar b{font-size:14px}
+#daybar .r{color:var(--sec);font-size:12px;margin-top:2px}
+#legend{position:absolute;right:10px;bottom:14px;z-index:500;background:rgba(255,255,255,.92);border-radius:10px;padding:6px 9px;font-size:11px;color:#3a3a3c;line-height:1.7;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#legend i.sq{border-radius:3px}
+
+.mk{border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.mk-stay{border-radius:9px;background:var(--stay);font-size:15px}
+.mk-stay span{position:absolute;right:-7px;top:-7px;background:var(--accent);border:2px solid #fff;border-radius:9px;font-size:10px;min-width:18px;height:18px;line-height:14px;text-align:center;padding:0 3px}
+.leaflet-tooltip.lb{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 3px rgba(0,0,0,.2);font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px}
+.leaflet-tooltip.lb:before{display:none}
+
+/* 详情底板 */
+#sheet{position:fixed;left:0;right:0;bottom:calc(var(--tabh) + var(--safe-b));z-index:1100;background:#fff;border-radius:18px 18px 0 0;
+  box-shadow:0 -4px 20px rgba(0,0,0,.18);padding:8px 16px 16px;max-height:62vh;overflow:auto;transform:translateY(110%);visibility:hidden;pointer-events:none;transition:transform .22s ease,visibility 0s .22s}
+#sheet.show{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s ease}
+#sheet .grip{width:38px;height:5px;border-radius:3px;background:#d8d8dc;margin:0 auto 10px}
+#sheet .x{position:absolute;right:12px;top:10px;border:0;background:#f2f2f4;border-radius:50%;width:28px;height:28px;font-size:15px;cursor:pointer}
+#sheet .k{font-size:12px;font-weight:700}
+#sheet h3{margin:2px 34px 4px 0;font-size:19px}
+#sheet .ds{font-size:14px;color:#3a3a3c}
+#sheet .more{font-size:13px;color:var(--sec);margin-top:8px;white-space:pre-line}
+#sheet .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- Tab 1：行程 -->
+<div id="listview" class="view"><div id="list"></div></div>
+
+<!-- Tab 2：地图 -->
+<div id="mapview" class="view hidden">
+  <div id="map"></div>
+  <div id="chips"></div>
+  <div id="daybar" class="hidden"></div>
+  <div id="legend">
+    <div><i class="sq" style="background:var(--stay)"></i>住宿</div>
+    <div><i style="background:var(--spot)"></i>景点</div>
+    <div><i style="background:var(--food)"></i>吃饭</div>
+    <div><i style="background:var(--transport)"></i>交通 / 补给</div>
+  </div>
+</div>
+
+<div id="sheet"><div class="grip"></div><button class="x" onclick="closeSheet()">✕</button><div id="sheetBody"></div></div>
+
+<nav id="tabs">
+  <button data-tab="list" class="on"><span class="ic">☰</span>行程</button>
+  <button data-tab="map"><span class="ic">◎</span>地图</button>
+</nav>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js?v=1"></script>
+<script>
+const TYPE = {
+  spot:{name:'景点',color:'var(--spot)',hex:'#dc2626'},
+  food:{name:'吃饭',color:'var(--food)',hex:'#d97706'},
+  transport:{name:'交通 / 补给',color:'var(--transport)',hex:'#6b7280'},
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAY_KEYS = Object.keys(STAYS);
+const stayNo = k => STAY_KEYS.indexOf(k) + 1;
+const shortDate = d => d.date.replace(/ .*/, '');
+
+/* ---------- Tab 1：文字行程 ---------- */
+function renderList(){
+  let h = `<div class="hero"><h1>${esc(TRIP.title)}</h1>
+    <div class="sub">${esc(TRIP.dateRange)} · ${TRIP.nights} 晚 · ${STAY_KEYS.length} 个住处 · 基督城进出</div></div>`;
+
+  h += `<div class="sec-title">机票</div><div class="box">` +
+    TRIP.flights.map(f => `<div class="flight"><span class="tag">${esc(f.dir)}</span><div><b>${esc(f.date)}</b>${esc(f.text)}</div></div>`).join('') +
+    `<div class="note">${esc(TRIP.car)}</div></div>`;
+
+  h += `<div class="sec-title">住宿</div><div class="box stays">` +
+    STAY_KEYS.map(k => { const s = STAYS[k]; return `<div class="st" onclick="showStay('${k}',true)">
+      <div class="no">${stayNo(k)}</div><div><div class="nm">${esc(s.name)}</div>
+      <div class="mt">${esc(s.nights)} · ${s.n} 晚 · ${esc(s.via)}</div></div><div class="go">›</div></div>`; }).join('') + `</div>`;
+
+  h += `<div class="sec-title">每日行程</div>`;
+  DAYS.forEach(d => {
+    const km = d.km ? `<span class="chip">全天约 ${d.km} km</span>` : '';
+    h += `<div class="day" style="--c:${d.color}"><div class="dh">
+      <div class="dl">D${d.id} · ${esc(d.date)}</div><div class="dt">${esc(d.title)}</div>
+      <div class="meta"><span class="chip stay">🏠 ${esc(d.stay)}</span>${km}</div>
+      <div class="sum">${esc(d.summary)}</div>
+      <div class="route">🚗 ${esc(d.drive)}<br>路线：${esc(d.route)}</div></div>
+      <ol class="stops">`;
+    if (d.from && d.id > 1) h += stopRow(d, {name:'从 ' + STAYS[d.from].name + ' 出发', stayKey:d.from}, -1);
+    d.locations.forEach((l, i) => h += stopRow(d, l, i));
+    if (d.stayKey) h += stopRow(d, {name:'住 ' + STAYS[d.stayKey].name, stayKey:d.stayKey}, -1);
+    h += `</ol>${d.locations.length ? `<button class="btn dmap" onclick="openDay(${d.id})">在地图上看 D${d.id}</button>` : ''}</div>`;
+  });
+  h += `<div class="note" style="text-align:center;margin-top:16px">公里数按 OSRM 路网估算，实际以导航为准</div>`;
+  document.getElementById('list').innerHTML = h;
+}
+function stopRow(d, l, i){
+  if (l.stayKey){
+    const s = STAYS[l.stayKey];
+    return `<li class="stop" onclick="showStay('${l.stayKey}',true)"><div class="dot" style="background:var(--stay);border-radius:9px">🏠</div>
+      <div class="bd"><div class="nm">${esc(l.name)}</div><div class="ds">${esc(s.addr)}</div></div></li>`;
+  }
+  const t = TYPE[l.type] || TYPE.spot;
+  return `<li class="stop" onclick="this.classList.toggle('open')"><div class="dot" style="background:${t.color}">${i + 1}</div>
+    <div class="bd"><div class="nm"><span class="tm">${esc(l.time || '')}</span>${esc(l.name)}</div>
+    <div class="ds">${esc(l.desc)}${l.budget ? ' · ' + esc(l.budget) : ''}</div>
+    ${l.detail ? `<div class="more">${esc(l.detail)}</div>` : ''}
+    <div class="acts"><button class="btn pri" onclick="event.stopPropagation();openPoint(${d.id},${i})">在地图上看</button>
+      <button class="btn" onclick="event.stopPropagation();nav(${l.lat},${l.lng},'${esc(l.name).replace(/'/g,'')}')">导航</button></div></div></li>`;
+}
+
+/* ---------- Tab 2：地图 ---------- */
+let map, layers = {}, curDay = 'all', mapReady = false;
+function initMap(){
+  if (mapReady) return; mapReady = true;
+  map = L.map('map', {zoomControl:false, attributionControl:false, zoomSnap:0.25}).setView([-44.6, 170.2], 7);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19}).addTo(map);
+  L.control.attribution({prefix:false}).addAttribution('© OpenStreetMap').addTo(map);
+
+  // 路线：每天一条
+  DAYS.forEach(d => {
+    if (!d.line || !d.line.length) return;
+    layers['line' + d.id] = L.polyline(d.line, {color:d.color, weight:4, opacity:.85}).on('click', () => openDay(d.id));
+  });
+  // 住宿
+  layers.stays = L.layerGroup(STAY_KEYS.map(k => {
+    const s = STAYS[k];
+    return L.marker([s.lat, s.lng], {zIndexOffset:1000, icon:L.divIcon({className:'', iconSize:[30,30], iconAnchor:[15,15],
+      html:`<div class="mk mk-stay" style="width:30px;height:30px;position:relative">🏠<span>${stayNo(k)}</span></div>`})})
+      .bindTooltip(s.name.split(' · ')[1] || s.name, {permanent:true, direction:'bottom', offset:[0,12], className:'lb'})
+      .on('click', () => showStay(k));
+  }));
+  // 每天的点
+  DAYS.forEach(d => {
+    layers['pts' + d.id] = L.layerGroup(d.locations.map((l, i) => {
+      const t = TYPE[l.type] || TYPE.spot;
+      return L.marker([l.lat, l.lng], {icon:L.divIcon({className:'', iconSize:[24,24], iconAnchor:[12,12],
+        html:`<div class="mk" style="width:24px;height:24px;background:${t.hex}">${i + 1}</div>`})})
+        .on('click', () => showPoint(d.id, i));
+    }));
+    layers['dots' + d.id] = L.layerGroup(d.locations.map((l, i) => {
+      const t = TYPE[l.type] || TYPE.spot;
+      return L.circleMarker([l.lat, l.lng], {radius:4, color:'#fff', weight:1.5, fillColor:t.hex, fillOpacity:1}).on('click', () => showPoint(d.id, i));
+    }));
+  });
+
+  // 日期切换
+  const c = document.getElementById('chips');
+  c.innerHTML = `<button data-d="all" class="on">全部</button>` +
+    DAYS.filter(d => d.locations.length).map(d => `<button data-d="${d.id}" style="--c:${d.color}">D${d.id} ${shortDate(d)}</button>`).join('');
+  c.onclick = e => { const b = e.target.closest('button'); if (b) setDay(b.dataset.d === 'all' ? 'all' : +b.dataset.d); };
+  map.invalidateSize();
+  setDay('all');
+}
+function setDay(id){
+  curDay = id;
+  Object.values(layers).forEach(l => map.removeLayer(l));
+  document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.d == String(id)));
+  const bar = document.getElementById('daybar');
+  let bounds;
+  if (id === 'all'){
+    DAYS.forEach(d => { layers['line' + d.id]?.addTo(map); layers['dots' + d.id]?.addTo(map); });
+    bounds = L.latLngBounds(STAY_KEYS.map(k => [STAYS[k].lat, STAYS[k].lng]));
+    DAYS.forEach(d => d.line?.length && bounds.extend(d.line));
+    bar.classList.add('hidden');
+  } else {
+    const d = DAYS.find(x => x.id === id);
+    layers['line' + id]?.addTo(map); layers['pts' + id].addTo(map);
+    bounds = L.latLngBounds(d.line.length ? d.line : d.locations.map(l => [l.lat, l.lng]));
+    bar.innerHTML = `<b style="color:${d.color}">D${d.id} · ${esc(d.date)}</b>　<b>${esc(d.title)}</b>
+      <div class="r">🚗 ${esc(d.drive)} · 🏠 ${esc(d.stay)}</div>`;
+    bar.classList.remove('hidden');
+    document.querySelector(`#chips button[data-d="${id}"]`)?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+  }
+  layers.stays.addTo(map);
+  map.fitBounds(bounds, {paddingTopLeft:[30, id === 'all' ? 60 : 120], paddingBottomRight:[30, 40], maxZoom:13});
+}
+
+/* ---------- 详情底板 ---------- */
+function showPoint(dayId, i){
+  const d = DAYS.find(x => x.id === dayId), l = d.locations[i], t = TYPE[l.type] || TYPE.spot;
+  openSheet(`<div class="k" style="color:${t.hex}">D${d.id} · ${esc(shortDate(d))} · 第 ${i + 1} 站 · ${t.name}${l.time ? ' · ' + esc(l.time) : ''}</div>
+    <h3>${esc(l.name)}</h3><div class="ds">${esc(l.desc)}</div>
+    ${l.budget ? `<div class="more">预算：${esc(l.budget)}</div>` : ''}
+    ${l.detail ? `<div class="more">${esc(l.detail)}</div>` : ''}
+    <div class="acts"><button class="btn pri" onclick="nav(${l.lat},${l.lng},'${esc(l.name).replace(/'/g,'')}')">导航</button>
+    ${curDay !== dayId ? `<button class="btn" onclick="openDay(${d.id})">看 D${d.id} 全天</button>` : ''}</div>`);
+}
+function showStay(k, fromList){
+  const s = STAYS[k];
+  const nights = DAYS.filter(d => d.stayKey === k).map(d => 'D' + d.id).join('、');
+  if (fromList){ go('map'); setDay('all'); map.setView([s.lat, s.lng], 12); }
+  openSheet(`<div class="k" style="color:var(--stay)">住宿 ${stayNo(k)} · ${esc(s.nights)} · ${s.n} 晚（${nights}）</div>
+    <h3>${esc(s.name)}</h3><div class="ds">${esc(s.addr)}</div><div class="more">${esc(s.desc)}\n预订：${esc(s.via)}</div>
+    <div class="acts"><button class="btn pri" onclick="nav(${s.lat},${s.lng},'${esc(s.addr).replace(/'/g,'')}')">导航</button>
+    <button class="btn" onclick="copyText('${esc(s.addr).replace(/'/g,'')}')">复制地址</button></div>`);
+}
+function openSheet(html){ document.getElementById('sheetBody').innerHTML = html; document.getElementById('sheet').classList.add('show'); }
+function closeSheet(){ document.getElementById('sheet').classList.remove('show'); }
+
+/* ---------- 跳转 ---------- */
+function openDay(id){ go('map'); closeSheet(); setDay(id); }
+function openPoint(id, i){ go('map'); setDay(id); const l = DAYS.find(x => x.id === id).locations[i]; map.setView([l.lat, l.lng], 13); showPoint(id, i); }
+function nav(lat, lng, name){
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  location.href = ios ? `https://maps.apple.com/?daddr=${lat},${lng}&q=${encodeURIComponent(name)}`
+                      : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+}
+function copyText(t){ navigator.clipboard?.writeText(t).then(() => alert('已复制：' + t), () => prompt('复制地址', t)); }
+
+function go(tab){
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.getElementById('listview').classList.toggle('hidden', tab !== 'list');
+  document.getElementById('mapview').classList.toggle('hidden', tab !== 'map');
+  if (tab === 'map'){ initMap(); setTimeout(() => map.invalidateSize(), 0); } else closeSheet();
+}
+document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.tab); };
+
+renderList();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
