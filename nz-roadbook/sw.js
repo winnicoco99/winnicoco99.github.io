@@ -1,6 +1,6 @@
 /* 离线缓存：页面文件先读网络、失败读缓存；看过的地图瓦片存下来，没信号时也能看 */
-const VER = 'nz-roadbook-v3';
-const CORE = ['./', './index.html', './data.js?v=3', './manifest.json', './icon-192.png',
+const VER = 'nz-roadbook-v4';
+const CORE = ['./', './index.html', './data.js?v=4', './manifest.json', './icon-192.png',
   './vendor/leaflet.css', './vendor/leaflet.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VER).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

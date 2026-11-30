@@ -96,6 +96,20 @@ button{font:inherit;color:inherit}
 .jgrid .b{font-size:13px;font-weight:600;line-height:1.35;margin-top:1px}
 .day{scroll-margin-top:calc(var(--safe-t) + 56px)}
 
+/* ===== Tab 3 预订 ===== */
+#book{padding:calc(var(--safe-t) + 18px) 16px calc(var(--tabh) + var(--safe-b) + 24px)}
+#book h1{font-size:26px;margin:0}
+#book .sub{color:var(--sec);font-size:13px;margin-top:4px}
+.bk{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.bk .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bk .lv{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;color:#fff}
+.lv.must{background:#dc2626}.lv.suggest{background:#d97706}.lv.info{background:#6b7280}
+.bk .wh{font-size:12px;color:var(--sec);font-weight:600}
+.bk .tt{font-size:16px;font-weight:700;margin-top:4px}
+.bk .nt{font-size:13px;color:#3a3a3c;margin-top:3px}
+.bk a{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:9px 11px;border-radius:10px;background:#f3f1ec;color:#1a5fb4;font-size:14px;font-weight:600;text-decoration:none}
+.bk a:after{content:"↗";color:var(--sec)}
+
 /* ===== Tab 2 地图 ===== */
 #mapview{bottom:calc(var(--tabh) + var(--safe-b))}
 #map{position:absolute;inset:0;background:#dfe7ea}
@@ -137,6 +151,9 @@ button{font:inherit;color:inherit}
 <!-- Tab 1：行程 -->
 <div id="listview" class="view"><div id="list"></div></div>
 
+<!-- Tab 3：预订 -->
+<div id="bookview" class="hidden"><div id="book"></div></div>
+
 <!-- Tab 2：地图 -->
 <div id="mapview" class="view hidden">
   <div id="map"></div>
@@ -158,10 +175,11 @@ button{font:inherit;color:inherit}
 <nav id="tabs">
   <button data-tab="list" class="on"><span class="ic">☰</span>行程</button>
   <button data-tab="map"><span class="ic">◎</span>地图</button>
+  <button data-tab="book"><span class="ic">✓</span>预订</button>
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 const TYPE = {
   spot:{name:'景点',color:'var(--spot)',hex:'#dc2626'},
@@ -380,6 +398,8 @@ function go(tab){
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.getElementById('listview').classList.toggle('hidden', tab !== 'list');
   document.getElementById('mapview').classList.toggle('hidden', tab !== 'map');
+  document.getElementById('bookview').classList.toggle('hidden', tab !== 'book');
+  if (tab === 'book') window.scrollTo(0, 0);
   if (tab === 'map'){ initMap(); setTimeout(() => map.invalidateSize(), 0); } else closeSheet();
 }
 document.getElementById('basebtns').onclick = e => { const b = e.target.closest('button'); if (b && map) setBase(b.dataset.b); };
@@ -391,6 +411,22 @@ document.getElementById('tabs').onclick = e => {
 };
 
 renderList();
+renderBook();
+function renderBook(){
+  const G = [['must','必须订'],['suggest','建议订'],['info','出发前看一眼']];
+  let h = `<h1>预订</h1><div class="sub">点链接直接去官网订。订好的票截图存相册，景区信号不好。</div>`;
+  G.forEach(([k, name]) => {
+    const items = BOOKINGS.filter(b => b.level === k);
+    if (!items.length) return;
+    h += `<div class="sec-title">${name}</div>`;
+    items.forEach(b => {
+      h += `<div class="bk"><div class="top"><span class="lv ${k}">${name}</span><span class="wh">${esc(b.when)}</span></div>
+        <div class="tt">${esc(b.title)}</div><div class="nt">${esc(b.note)}</div>` +
+        b.links.map(l => `<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('') + `</div>`;
+    });
+  });
+  document.getElementById('book').innerHTML = h;
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
