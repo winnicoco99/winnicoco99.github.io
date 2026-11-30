@@ -161,7 +161,7 @@ button{font:inherit;color:inherit}
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 const TYPE = {
   spot:{name:'景点',color:'var(--spot)',hex:'#dc2626'},
@@ -357,9 +357,24 @@ function copyText(t){ navigator.clipboard?.writeText(t).then(() => alert('已复
 
 function jumpDay(id){
   if (document.getElementById('listview').classList.contains('hidden')) go('list');
-  document.getElementById('day' + id).scrollIntoView({behavior:'smooth', block:'start'});
-  const b = document.querySelectorAll('#jump button')[DAYS.findIndex(d => d.id === id)];
-  b?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+  // 直接算位置再滚，不用 scrollIntoView：Safari 里连着两次 scrollIntoView 会互相打断
+  const view = document.getElementById('listview');
+  const bar = document.getElementById('jump');
+  const el = document.getElementById('day' + id);
+  const y = el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop - bar.offsetHeight - 8;
+  smoothTo(view, 'scrollTop', Math.max(0, y));
+  const chip = bar.children[DAYS.findIndex(d => d.id === id)];
+  if (chip) smoothTo(bar, 'scrollLeft', Math.max(0, chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2));
+}
+function smoothTo(box, prop, target){
+  const start = box[prop], dist = target - start, t0 = performance.now(), dur = 320;
+  if (Math.abs(dist) < 2){ box[prop] = target; return; }
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    box[prop] = start + dist * e;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 function go(tab){
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -368,7 +383,12 @@ function go(tab){
   if (tab === 'map'){ initMap(); setTimeout(() => map.invalidateSize(), 0); } else closeSheet();
 }
 document.getElementById('basebtns').onclick = e => { const b = e.target.closest('button'); if (b && map) setBase(b.dataset.b); };
-document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.tab); };
+document.getElementById('tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const lv = document.getElementById('listview');
+  if (b.dataset.tab === 'list' && !lv.classList.contains('hidden')) smoothTo(lv, 'scrollTop', 0);   // 已在行程页：再点一下回到顶部
+  else go(b.dataset.tab);
+};
 
 renderList();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
