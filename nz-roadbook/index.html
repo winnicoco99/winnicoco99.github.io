@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="南岛路书">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--text:#1d1d1f;--sec:#6e6e73;--line:#e6e2d8;--accent:#c2410c;
   --stay:#1f2937;--spot:#dc2626;--food:#d97706;--transport:#6b7280;--tabh:58px;
@@ -31,7 +31,8 @@ button{font:inherit;color:inherit}
 #tabs button.on{color:var(--accent);font-weight:700}
 
 /* ===== Tab 1 行程 ===== */
-#list{padding:calc(var(--safe-t) + 22px) 16px 28px}
+#list{padding:0 16px 28px}
+.hero{padding-top:18px}
 .hero h1{font-size:28px;margin:0;letter-spacing:.5px}
 .hero .sub{color:var(--sec);font-size:13px;margin-top:4px}
 .sec-title{font-size:13px;color:var(--sec);font-weight:700;letter-spacing:1px;margin:26px 2px 10px}
@@ -73,6 +74,28 @@ button{font:inherit;color:inherit}
 .btn.pri{background:var(--accent);color:#fff}
 .day .dmap{display:block;margin:0 14px 14px;width:calc(100% - 28px);text-align:center}
 
+/* 导航弹窗 */
+#navMask{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.35);display:none;align-items:flex-end}
+#navMask.show{display:flex}
+#navBody{width:100%;background:#fff;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + var(--safe-b));display:flex;flex-direction:column;gap:10px}
+.nv-t{font-size:12px;color:var(--sec);text-align:center}
+.nv-n{font-size:17px;font-weight:700;text-align:center;margin-bottom:4px}
+.nv-b{display:block;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:700;background:#f2f2f4;color:#1d1d1f;cursor:pointer}
+.nv-b.pri{background:#1a73e8;color:#fff}
+.nv-b.ghost{background:none;color:var(--sec);font-weight:600}
+
+/* 每日跳转 */
+#jump{position:sticky;top:0;z-index:50;margin:0 -16px;padding:calc(var(--safe-t) + 8px) 12px 8px;background:rgba(246,244,239,.96);backdrop-filter:blur(10px);
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#jump::-webkit-scrollbar{display:none}
+#jump button{flex-shrink:0;border:0;border-radius:16px;padding:5px 11px;font-size:13px;font-weight:600;background:#fff;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 1px var(--line) inset}
+#jump button b{color:var(--c)}
+.jgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.jgrid button{border:0;text-align:left;background:var(--card);border-radius:12px;padding:9px 11px;border-left:4px solid var(--c);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.jgrid .a{font-size:11px;font-weight:700;color:var(--c)}
+.jgrid .b{font-size:13px;font-weight:600;line-height:1.35;margin-top:1px}
+.day{scroll-margin-top:calc(var(--safe-t) + 56px)}
+
 /* ===== Tab 2 地图 ===== */
 #mapview{bottom:calc(var(--tabh) + var(--safe-b))}
 #map{position:absolute;inset:0;background:#dfe7ea}
@@ -83,6 +106,9 @@ button{font:inherit;color:inherit}
 #daybar{position:absolute;left:12px;right:12px;top:calc(var(--safe-t) + 52px);z-index:500;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 #daybar b{font-size:14px}
 #daybar .r{color:var(--sec);font-size:12px;margin-top:2px}
+#basebtns{position:absolute;left:10px;bottom:14px;z-index:500;display:flex;background:rgba(255,255,255,.94);border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.15);overflow:hidden}
+#basebtns button{border:0;background:none;font-size:12px;font-weight:600;padding:6px 9px;cursor:pointer}
+#basebtns button.on{background:#1f2937;color:#fff}
 #legend{position:absolute;right:10px;bottom:14px;z-index:500;background:rgba(255,255,255,.92);border-radius:10px;padding:6px 9px;font-size:11px;color:#3a3a3c;line-height:1.7;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 #legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 #legend i.sq{border-radius:3px}
@@ -116,6 +142,7 @@ button{font:inherit;color:inherit}
   <div id="map"></div>
   <div id="chips"></div>
   <div id="daybar" class="hidden"></div>
+  <div id="basebtns"><button data-b="google">地图</button><button data-b="sat">卫星</button><button data-b="osm">备用1</button><button data-b="esri">备用2</button></div>
   <div id="legend">
     <div><i class="sq" style="background:var(--stay)"></i>住宿</div>
     <div><i style="background:var(--spot)"></i>景点</div>
@@ -126,13 +153,15 @@ button{font:inherit;color:inherit}
 
 <div id="sheet"><div class="grip"></div><button class="x" onclick="closeSheet()">✕</button><div id="sheetBody"></div></div>
 
+<div id="navMask" onclick="if(event.target===this)closeNav()"><div id="navBody"></div></div>
+
 <nav id="tabs">
   <button data-tab="list" class="on"><span class="ic">☰</span>行程</button>
   <button data-tab="map"><span class="ic">◎</span>地图</button>
 </nav>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=1"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="data.js?v=2"></script>
 <script>
 const TYPE = {
   spot:{name:'景点',color:'var(--spot)',hex:'#dc2626'},
@@ -146,8 +175,12 @@ const shortDate = d => d.date.replace(/ .*/, '');
 
 /* ---------- Tab 1：文字行程 ---------- */
 function renderList(){
-  let h = `<div class="hero"><h1>${esc(TRIP.title)}</h1>
+  let h = `<div id="jump">` + DAYS.map(d => `<button style="--c:${d.color}" onclick="jumpDay(${d.id})"><b>D${d.id}</b> ${shortDate(d)}</button>`).join('') + `</div>`;
+  h += `<div class="hero"><h1>${esc(TRIP.title)}</h1>
     <div class="sub">${esc(TRIP.dateRange)} · ${TRIP.nights} 晚 · ${STAY_KEYS.length} 个住处 · 基督城进出</div></div>`;
+
+  h += `<div class="sec-title">跳到某一天</div><div class="jgrid">` + DAYS.map(d =>
+    `<button style="--c:${d.color}" onclick="jumpDay(${d.id})"><div class="a">D${d.id} · ${shortDate(d)}</div><div class="b">${esc(d.title)}</div></button>`).join('') + `</div>`;
 
   h += `<div class="sec-title">机票</div><div class="box">` +
     TRIP.flights.map(f => `<div class="flight"><span class="tag">${esc(f.dir)}</span><div><b>${esc(f.date)}</b>${esc(f.text)}</div></div>`).join('') +
@@ -161,7 +194,7 @@ function renderList(){
   h += `<div class="sec-title">每日行程</div>`;
   DAYS.forEach(d => {
     const km = d.km ? `<span class="chip">全天约 ${d.km} km</span>` : '';
-    h += `<div class="day" style="--c:${d.color}"><div class="dh">
+    h += `<div class="day" id="day${d.id}" style="--c:${d.color}"><div class="dh">
       <div class="dl">D${d.id} · ${esc(d.date)}</div><div class="dt">${esc(d.title)}</div>
       <div class="meta"><span class="chip stay">🏠 ${esc(d.stay)}</span>${km}</div>
       <div class="sum">${esc(d.summary)}</div>
@@ -195,8 +228,9 @@ let map, layers = {}, curDay = 'all', mapReady = false;
 function initMap(){
   if (mapReady) return; mapReady = true;
   map = L.map('map', {zoomControl:false, attributionControl:false, zoomSnap:0.25}).setView([-44.6, 170.2], 7);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19}).addTo(map);
-  L.control.attribution({prefix:false}).addAttribution('© OpenStreetMap').addTo(map);
+  // 垫底：本站自带的离线瓦片（缩放 5–11），网络地图打不开时也能看到轮廓和道路
+  L.tileLayer('../nz-trip/tiles/{z}/{x}/{y}.png', {minZoom:5, maxNativeZoom:11, maxZoom:19, errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACw='}).addTo(map);
+  setBase(localStorage.getItem('rb-base') || 'google');
 
   // 路线：每天一条
   DAYS.forEach(d => {
@@ -257,6 +291,32 @@ function setDay(id){
   map.fitBounds(bounds, {paddingTopLeft:[30, id === 'all' ? 60 : 120], paddingBottomRight:[30, 40], maxZoom:13});
 }
 
+/* ---------- 底图：一个打不开自动换下一个 ---------- */
+const BASES = {
+  google:{name:'谷歌地图', url:'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-CN', sub:'0123'},
+  osm:{name:'OpenStreetMap', url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png'},
+  esri:{name:'Esri 街道', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'},
+  sat:{name:'谷歌卫星', url:'https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=zh-CN', sub:'0123'},
+};
+const BASE_ORDER = ['google', 'osm', 'esri'];
+let baseLayer, baseKey, baseErr = 0, baseOk = 0;
+function setBase(k, auto){
+  if (baseLayer) map.removeLayer(baseLayer);
+  baseKey = k; baseErr = 0; baseOk = 0;
+  const b = BASES[k];
+  baseLayer = L.tileLayer(b.url, {maxZoom:19, subdomains:b.sub || 'abc'}).addTo(map);
+  baseLayer.on('tileload', () => baseOk++);
+  baseLayer.on('tileerror', () => {
+    baseErr++;
+    if (baseOk === 0 && baseErr >= 4 && k !== 'sat'){        // 一张都没加载出来，换下一个源
+      const next = BASE_ORDER[(BASE_ORDER.indexOf(k) + 1) % BASE_ORDER.length];
+      if (next !== (auto || k)) setBase(next, auto || k);
+    }
+  });
+  if (!auto) localStorage.setItem('rb-base', k);
+  document.querySelectorAll('#basebtns button').forEach(x => x.classList.toggle('on', x.dataset.b === k));
+}
+
 /* ---------- 详情底板 ---------- */
 function showPoint(dayId, i){
   const d = DAYS.find(x => x.id === dayId), l = d.locations[i], t = TYPE[l.type] || TYPE.spot;
@@ -283,18 +343,31 @@ function closeSheet(){ document.getElementById('sheet').classList.remove('show')
 function openDay(id){ go('map'); closeSheet(); setDay(id); }
 function openPoint(id, i){ go('map'); setDay(id); const l = DAYS.find(x => x.id === id).locations[i]; map.setView([l.lat, l.lng], 13); showPoint(id, i); }
 function nav(lat, lng, name){
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  location.href = ios ? `https://maps.apple.com/?daddr=${lat},${lng}&q=${encodeURIComponent(name)}`
-                      : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+  const ll = `${lat},${lng}`;
+  const gweb = `https://www.google.com/maps/dir/?api=1&destination=${ll}&travelmode=driving`;
+  document.getElementById('navBody').innerHTML = `
+    <div class="nv-t">导航到</div><div class="nv-n">${esc(name)}</div>
+    <a class="nv-b pri" href="${gweb}" target="_blank" rel="noopener">谷歌地图导航</a>
+    <a class="nv-b" href="https://maps.apple.com/?daddr=${ll}&dirflg=d" target="_blank" rel="noopener">苹果地图导航</a>
+    <button class="nv-b ghost" onclick="closeNav()">取消</button>`;
+  document.getElementById('navMask').classList.add('show');
 }
+function closeNav(){ document.getElementById('navMask').classList.remove('show'); }
 function copyText(t){ navigator.clipboard?.writeText(t).then(() => alert('已复制：' + t), () => prompt('复制地址', t)); }
 
+function jumpDay(id){
+  if (document.getElementById('listview').classList.contains('hidden')) go('list');
+  document.getElementById('day' + id).scrollIntoView({behavior:'smooth', block:'start'});
+  const b = document.querySelectorAll('#jump button')[DAYS.findIndex(d => d.id === id)];
+  b?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+}
 function go(tab){
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.getElementById('listview').classList.toggle('hidden', tab !== 'list');
   document.getElementById('mapview').classList.toggle('hidden', tab !== 'map');
   if (tab === 'map'){ initMap(); setTimeout(() => map.invalidateSize(), 0); } else closeSheet();
 }
+document.getElementById('basebtns').onclick = e => { const b = e.target.closest('button'); if (b && map) setBase(b.dataset.b); };
 document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.tab); };
 
 renderList();
